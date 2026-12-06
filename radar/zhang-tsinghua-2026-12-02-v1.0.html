@@ -7,6 +7,7 @@
   <meta property="article:modified_time" content="2026-12-06">
   <meta name="description" content="沿公开报道读张祥雨在清华谈 Step 5 的五个问题，从有效深度、循环架构和训练数据到视觉理解与研究选题。">
   <title>张祥雨在清华谈 Step 5｜Agent 怎样少走弯路？ · Radar v1.0</title>
+  <link rel="stylesheet" href="radar-feature-typography.css">
   <style>
     :root {
       --paper: #f7f6f3;
@@ -34,15 +35,10 @@
     .mast { border-bottom: 1px solid var(--ink); }
     .mast .wrap, footer { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
     .mast .wrap { min-height: 54px; }
-    .brand { color: var(--ink); font-weight: 750; letter-spacing: .045em; text-decoration: none; }
     .meta, figcaption, footer, .reading-note { color: var(--sub); font-size: .85rem; }
     .kicker { color: var(--green); font-size: .83rem; font-weight: 700; }
     .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(245px, 310px); gap: clamp(28px, 6vw, 72px); align-items: start; padding: 36px 0 28px; }
-    .hero h1 { margin: 6px 0 14px; font-size: clamp(28px, 3.6vw, 42px); line-height: 1.25; letter-spacing: -.035em; }
-    .hero .subtitle { display: block; margin-top: 6px; font-size: .68em; line-height: 1.35; font-weight: 650; }
-    .model-name { white-space: nowrap; }
     .hero p + p, .copy p + p { margin-top: 12px; }
-    .hero .dek { font-size: 1rem; line-height: var(--reading-leading); }
     .photo { display: block; overflow: hidden; background: var(--wash); border: 1px solid var(--line); }
     .photo img { display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: contain; }
     .photo img[hidden] { display: none; }
@@ -85,9 +81,8 @@
     @media (max-width: 620px) {
       .wrap { width: calc(100% - 32px); }
       .mast .wrap { min-height: 44px; }
-      .brand, .meta { font-size: .8rem; }
+      .meta { font-size: .8rem; }
       .hero, .chapter { display: block; padding-block: 21px; }
-      .hero h1 { margin: 5px 0 11px; }
       .hero figure { display: grid; grid-template-columns: minmax(105px, .45fr) minmax(0, .55fr); gap: 12px; align-items: center; margin-top: 15px; }
       figcaption { margin: 0; font-size: .82rem; }
       .chapter > header { margin-bottom: 10px; }
@@ -109,7 +104,7 @@
   <a class="skip" href="#lead">跳到正文</a>
   <header class="mast">
     <div class="wrap">
-      <a class="brand" href="https://shishishu.github.io/radar/#column">RADAR ／ 专栏</a>
+      <a class="feature-return" href="https://shishishu.github.io/radar/#column">返回最新专栏</a>
       <span class="meta">v1.0 · <time datetime="2026-12-06">2026-12-06</time></span>
     </div>
   </header>
