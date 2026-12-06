@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="radar-revision" content="ebfb6f7ce14c7f6370f0">
+<meta name="radar-revision" content="d17dc8d37259958139ef">
 <title>AI Buzz Radar · 日报与专栏</title>
 <style>
 :root{color-scheme:light;--paper:#f7f6f3;--ink:#272a29;--muted:#595e5b;--accent:#355c53;--line:#d8d9d3;--sans:Inter,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif;--reading-leading:1.75;--section-size:clamp(20px,2vw,27px);--section-leading:1.35;--section-weight:700;--meta-size:.8125rem;font:100%/1.55 var(--sans);color:var(--ink);background:var(--paper)}
@@ -145,10 +145,11 @@ footer{border-top:1px solid var(--ink);padding:14px 0 26px;gap:12px}
     .meta, figcaption, footer, .reading-note { color: var(--sub); font-size: .85rem; }
     .kicker { color: var(--green); font-size: .83rem; font-weight: 700; }
     .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(245px, 310px); gap: clamp(28px, 6vw, 72px); align-items: start; padding: 36px 0 28px; }
-    h1 { margin: 7px 0 15px; font-size: clamp(2rem, 4.2vw, 3.25rem); }
-    h1 span { display: block; }
+    .hero h1 { margin: 6px 0 14px; font-size: clamp(28px, 3.6vw, 42px); line-height: 1.25; letter-spacing: -.035em; }
+    .hero .subtitle { display: block; margin-top: 6px; font-size: .68em; line-height: 1.35; font-weight: 650; }
+    .model-name { white-space: nowrap; }
     .hero p + p, .copy p + p { margin-top: 12px; }
-    .hero .dek { font-size: clamp(1.04rem, 1.6vw, 1.2rem); }
+    .hero .dek { font-size: 1rem; line-height: var(--reading-leading); }
     .photo { display: block; overflow: hidden; background: var(--wash); border: 1px solid var(--line); }
     .photo img { display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: contain; }
     .photo img[hidden] { display: none; }
@@ -193,6 +194,7 @@ footer{border-top:1px solid var(--ink);padding:14px 0 26px;gap:12px}
       .mast .wrap { min-height: 44px; }
       .brand, .meta { font-size: .8rem; }
       .hero, .chapter { display: block; padding-block: 21px; }
+      .hero h1 { margin: 5px 0 11px; }
       .hero figure { display: grid; grid-template-columns: minmax(105px, .45fr) minmax(0, .55fr); gap: 12px; align-items: center; margin-top: 15px; }
       figcaption { margin: 0; font-size: .82rem; }
       .chapter > header { margin-bottom: 10px; }
@@ -215,8 +217,8 @@ footer{border-top:1px solid var(--ink);padding:14px 0 26px;gap:12px}
 <div class="hero" id="lead">
 <header>
 <p class="kicker">2026 年 12 月 2 日 · 清华大学交叉信息研究院</p>
-<h1>张祥雨在清华谈 Step 5<span>Agent 怎样少走弯路？</span></h1>
-<p class="dek">照片里，投影上写着「阶跃星辰 张祥雨 Q&amp;A」。两个人在台上拿着话筒，台下坐着听众。据甲子光年报道，清华助理教授吕凯风和学生参与了这场交流。头一天，阶跃刚发布 Step 5。<a class="cite" href="https://x.com/NFT_Chen/status/2128425712977842672">现场照片原帖 ↗</a> <a class="cite" href="https://m.sohu.com/a/1109993942_100016644">甲子光年报道 ↗</a></p>
+<h1>张祥雨在清华谈 <span class="model-name">Step 5</span><span class="subtitle">Agent 怎样少走弯路？</span></h1>
+<p class="dek">照片里，投影上写着「阶跃星辰 张祥雨 Q&amp;A」。两个人在台上拿着话筒，台下坐着听众。据甲子光年报道，清华助理教授吕凯风和学生参与了这场交流。头一天，阶跃刚发布 <span class="model-name">Step 5</span>。<a class="cite" href="https://x.com/NFT_Chen/status/2128425712977842672">现场照片原帖 ↗</a> <a class="cite" href="https://m.sohu.com/a/1109993942_100016644">甲子光年报道 ↗</a></p>
 <p>据 Founder Park 整理，张祥雨用做数学题解释怎么准备训练数据。自己先试，卡住时看一点提示，再把题做下去。这个例子和他谈到的 92 层模型，指向同一件事。<strong>当模型能用更少的输出完成任务，哪些进步来自网络结构，哪些来自它练过的过程？</strong><a class="cite" href="https://hub.baai.ac.cn/view/60371#:~:text=张祥雨打过一个比方">Founder Park 的对谈整理 ↗</a></p>
 </header>
 <figure>
