@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
   <meta property="article:modified_time" content="2026-12-09">
-  <meta name="description" content="从 Darwin Gödel Machine 的真实实验读懂翁荔的 Harness 长文。沿着编程 Agent 的工具、工作流和评估，看递归自我改进怎样开始。">
-  <title>AI 怎样改进自己的工作方法？ · Radar</title>
+  <meta name="description" content="从 Darwin Gödel Machine 的精确编辑工具讲起，读懂翁荔的 Harness 工程视角，区分递归自我改进的条件，并用执行记录和独立测试验收。">
+  <title>Agent 的递归自我改进——翁荔的 Harness 工程视角 · Radar</title>
   <link rel="stylesheet" href="radar-feature-typography.css">
   <style>
     :root {
@@ -79,12 +79,12 @@
     <article>
       <div class="hero" id="lead">
         <header class="reading">
-          <h1>AI 怎样改进自己的工作方法？<span class="subtitle">从翁荔的 Harness 讲起</span></h1>
-          <p class="feature-revision">稿件更新 <time datetime="2026-12-09">2026-12-09</time> · v0.7</p>
+          <h1>Agent 的递归自我改进<span class="subtitle">翁荔的 Harness 工程视角</span></h1>
+          <p class="feature-revision">稿件更新 <time datetime="2026-12-09">2026-12-09</time> · v1.0</p>
         </header>
         <div class="reading opening">
-          <p class="dek">一个编程 Agent 原先交给编辑器整份文件，让工具覆盖保存。它在自我修改中造出了一个更细的工具，可以按行查看，只替换指定的一段文字。旧文字找不到或出现多次，工具就报错并保留文件。新的编辑器还能用来修改下一版 Agent 自己的代码。</p>
-          <p>这是 Darwin Gödel Machine（DGM）实验里保留下来的改动之一。在一组软件修复题上，起始 Agent 与搜索得到的最好版本都以 Claude 3.5 Sonnet 为底层模型，通过率从 <strong>20% 到 50%</strong>。增幅来自一套工具和流程改动，还包括尝试多份补丁再筛选。翁荔借这类实验追问，<strong>如果工作系统也能从失败中改进，下一版能不能用更好的方法继续改自己？</strong> <a class="cite" href="https://arxiv.org/html/2505.22954v3#S4.SS4">DGM 的实验结果 ↗</a></p>
+          <p class="dek">在 Darwin Gödel Machine（DGM）的实验里，编程 Agent 原本要覆盖整份文件。后来，它给自己写了一个能按行查看、按原文精确替换的编辑工具。找不到目标文字，或找到多处，工具就停止修改。接下来的版本也能用这个工具修改 Agent 自己的代码。</p>
+          <p>实验从人工核验的真实软件修复题集 SWE-bench Verified 中取了 200 道题。起始版和搜索得到的最佳版本都使用 Claude 3.5 Sonnet，通过率从 <strong>20% 升至 50%</strong>。增幅还涉及其他工具和流程改动，包括尝试多份补丁再筛选。翁荔（Lilian Weng）借这类实验追问，<strong>这一版学到的能力，能否用来改进自己的下一版？</strong> <a class="cite" href="https://arxiv.org/html/2505.22954v3#S4.SS4">DGM 的实验结果 ↗</a></p>
         </div>
         <figure class="cover reading">
           <a class="image-link" href="https://arxiv.org/html/2505.22954v3/conceptual.png"><img src="weng-dgm-figure-1.png" alt="DGM 从版本档案选择一个 Agent，由它修改自己的代码。新版接受任务测试，合格后可以进入版本档案，参与之后的修改。" width="1382" height="384" fetchpriority="high"></a>
@@ -103,51 +103,53 @@
       </nav>
 
       <section class="chapter reading" id="system" aria-labelledby="system-title">
-        <h2 id="system-title">从一阶到高阶，究竟在改什么？</h2>
+        <h2 id="system-title">三个改进对象与递归条件</h2>
         <div class="prose">
-          <p>翁荔把模型周围那套工作系统称为 <strong>Harness</strong>。它决定模型能读什么、用哪些工具、按什么流程工作，以及怎样验收。要看清 Harness Engineering 的价值，可以从一个漏过测试的缺陷说起。</p>
-          <p>程序收到空输入就崩溃。Agent 加了一行判断，修好了这次故障。下次遇到类似问题，靠什么提前发现？把空输入加进回归测试，往后每版代码都要过这一关。可测试预算有限，几千种边界情况，优先测哪些？这次要改的，已经是<strong>决定哪些测试值得加入的规则</strong>。</p>
+          <p>翁荔把模型周围的工作系统称为 <strong>Harness</strong>。它决定模型能读什么、用哪些工具、按什么流程工作，以及怎样验收。</p>
+          <p>假设程序收到空输入就崩溃。加一行判断，修的是程序。把空输入加入回归测试，改的是验收流程。测试预算有限时，还可以改进<strong>决定哪些边界情况值得优先测试的规则</strong>。</p>
           <figure class="paper-figure rsi-figure" id="rsi-diagram">
             <a class="image-link" href="weng-rsi-orders.png"><img src="weng-rsi-orders.png" alt="从内向外，一阶修改任务产物 x，二阶修改产生或检验产物的工作系统 H，三阶修改用于改进 H 的机制 U。下方展示递归条件，改进器 U 的新版继续参与设计它的后继版本。" width="2460" height="1680" loading="lazy"></a>
             <figcaption>从内向外读，上一层用来改进工作的方法，成了下一层的优化对象。这里借用「阶」来区分优化对象，没有对性能曲线求导。本文示意图。<a href="weng-rsi-orders.pdf">查看矢量版 ↗</a></figcaption>
           </figure>
-          <p>如果每次都由工程师改写筛选规则，系统也能达到图中的第三层。<strong>递归自我改进（RSI）还要看谁在改下一版。</strong>假设改进器学会了从漏检记录中找反例。下一轮，它用这项能力找出自己挑选反例时的盲点，进而修改自己的筛选策略。此时，上轮获得的能力就参与了下一轮自我改进。</p>
-          <p>同样的反馈也可能发生在模型研发中。AI 帮助改进训练，再由能力更强的后继模型参与下一轮研发。翁荔认为，近期更容易从模型外部的工作系统入手。<a class="cite" href="https://lilianweng.github.io/posts/2026-07-04-harness/#harness-layer-vs-core-intelligence">翁荔对近期路径的判断 ↗</a></p>
+          <p>第三层的规则也可以由工程师更新。<strong>递归自我改进（Recursive Self-Improvement，RSI）指的是系统用这一轮获得的能力，继续改进自己的下一版。</strong>比如，改进器学会从漏检记录中找反例，下一轮就能用这项能力识别自己筛选反例的盲点，再更新筛选策略。</p>
+          <p>模型研发也可能形成这样的循环：模型帮助改进训练，更强的后继模型参与下一轮研发。翁荔认为，近期更可行的起点是先改模型外部的工作系统。<a class="cite" href="https://lilianweng.github.io/posts/2026-07-04-harness/#harness-layer-vs-core-intelligence">翁荔对近期路径的判断 ↗</a></p>
         </div>
       </section>
 
       <section class="chapter reading" id="context" aria-labelledby="context-title">
-        <h2 id="context-title">先找到问题在哪一层</h2>
+        <h2 id="context-title">从执行记录定位问题</h2>
         <div class="prose">
-          <p>要从失败里学习，先得留下失败发生的过程。翁荔讲了三种基础安排。工具结果要回到工作流程，决定下一步。运行轨迹和产物要保存在文件里，供新会话取用。并行任务要能查进度、取消和汇合，即使主 Agent 中断，跑完的结果也找得回来。</p>
-          <p>拿一条过去发现的编辑错误来说。<strong>ACE 改记下来的经验</strong>，从运行记录提炼一条提示，逐条并入手册，免得重写时抹去前面的发现。<strong>MCE 连取用规则也能改</strong>，例如只在要编辑长文件时取出这条经验，同时附上工具的限制。保存的是记忆，送进本轮的是上下文。<a class="cite" href="https://lilianweng.github.io/posts/2026-07-04-harness/#context-engineering">翁荔的上下文方法对照 ↗</a></p>
+          <p>工具返回的结果要能影响下一步，轨迹和产物要存成新会话可读的文件，并行任务要能查进度、取消和汇合。这些安排让改进者在会话中断后仍能还原失败过程。</p>
+          <p><strong>Agentic Context Engineering（ACE）更新手册里的经验。</strong>它从执行记录中提炼有用的做法，再逐条合并回手册。比如，发生一次编辑错误后，记下「替换前先检查目标文字是否只出现一次」。<a class="cite" href="https://arxiv.org/abs/2510.04618">ACE 论文 ↗</a></p>
+          <p><strong>Meta Context Engineering（MCE）还会更新组织上下文的方法。</strong>如果手册里已有这条经验，却总在需要时漏读，就可以改进检索、筛选和组织材料的技能。比如，编辑长文件时，自动取出这条经验，并附上工具限制。手册里保存的是记忆，本轮取出的材料是上下文。<a class="cite" href="https://arxiv.org/abs/2601.21557">MCE 论文 ↗</a></p>
           <figure class="paper-figure">
             <a class="image-link" href="https://lilianweng.github.io/posts/2026-07-04-harness/ace.png"><img src="weng-ace-figure-4.png" alt="ACE 中，运行任务的记录经过提炼与整理，再以条目更新工作手册。" width="1498" height="550" loading="lazy"></a>
             <figcaption>从执行记录提炼一条经验，再增补回手册。翁荔文中引用的 ACE 论文图 4，Zhang 等。<a href="https://arxiv.org/html/2510.04618v3#S3.F4">原图出处 ↗</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></figcaption>
           </figure>
-          <p id="workflow">如果资料齐全、步骤却总做反了，AFlow 这类工作会搜索流程，比如什么时候复查、失败后该换方案还是重试。Meta-Harness 则搜索负责检索、存储和提供资料的代码，让提案者查过去的代码、分数和执行轨迹。在一组文本分类测试里，固定底层模型，改进版比 ACE 基线更准，附加上下文从 50.8k 降到 11.4k token。<strong>改哪一层，该由失败的证据决定。</strong> <a class="cite" href="https://arxiv.org/html/2603.28052v1#S4.SS1">Meta-Harness 文本分类实验 ↗</a></p>
+          <p id="workflow">资料齐全却总做错顺序，就该查工作流，例如失败后何时复查、何时换方案。改进也可以深入代码。Meta-Harness 让提案者据旧代码、分数和轨迹改写检索、存储和供给资料的逻辑。在一组文本分类测试中，固定底层模型，改进版比 ACE 基线更准，附加上下文从 50.8k 降到 11.4k token。<a class="cite" href="https://arxiv.org/html/2603.28052v1#S4.SS1">Meta-Harness 文本分类实验 ↗</a></p>
         </div>
       </section>
 
       <section class="chapter reading" id="recursion" aria-labelledby="recursion-title">
-        <h2 id="recursion-title">能改自己，还得知道下一轮从哪儿出发</h2>
+        <h2 id="recursion-title">从版本搜索到递归改进</h2>
         <div class="prose">
-          <p>DGM 先从版本档案里挑一个 Agent，让它读自己的成绩和执行记录，提议并实现一项改动。能编译、仍能完成基本代码编辑的候选可以入档。软件修复题的测评成绩和已有后代的情况，会影响各版本下一轮被选中的概率。这样一来，按行阅读、精确编辑这些能力，既能用于做题，也能用于写下一代 Agent。选版本的规则和基准测试由外层控制，模型权重保持固定。</p>
+          <p>DGM 先从版本档案里挑一个 Agent，让它读自己的成绩和执行记录，提议并实现一项改动。通过基本代码编辑能力检查的候选可以入档。软件修复题的测评成绩和已有后代的情况，会影响各版本下一轮被选中的概率。这样一来，按行阅读、精确编辑这些能力，既能用于做题，也能用于写下一代 Agent。选版本的规则和基准测试由外层控制，模型权重保持固定。</p>
           <p>一次成绩低，也可能是个有用的分支。论文记录了两次分数先下跌、后代后来超过旧纪录的情况。只围着眼前最高分探索的对照跑到 39.7%，完整搜索找到的最好版本达到 50%。保留分支能给后来组合好做法留机会，前提是有预算把候选跑一遍。这个实验先用 60 道题筛选，再将优胜候选扩评到包含这 60 道在内的 200 道题。分数要放回这个设置里理解。<a class="cite" href="https://arxiv.org/html/2505.22954v3#S4.SS2">DGM 的分阶段评估 ↗</a></p>
-          <p>AlphaEvolve 用相似的搜索手段改的是<strong>任务解法</strong>，比如更省乘法的矩阵程序。DGM 改的是<strong>能继续做题、也能修改自身的 Agent</strong>。STOP 把问题再收紧，直接让负责改进代码的程序修改它自己，用多项下游任务来衡量新版的改进能力。翁荔指出，STOP 在 GPT-4 上平均表现变好，在部分较弱模型上却下降。每一轮的质量，都要看谁提改法、谁去执行，以及怎样验收。<a class="cite" href="https://lilianweng.github.io/posts/2026-07-04-harness/#self-improving-harness">翁荔对改进器和模型能力的讨论 ↗</a></p>
+          <p>AlphaEvolve 用搜索改进具体解法，例如矩阵乘法程序。DGM 的搜索对象是 Agent 本身。后续的 Hyperagents 把执行任务的 Agent 和负责改进的元 Agent 放进同一个可编辑程序，元 Agent 也能修改自己的改进方法。<a class="cite" href="https://arxiv.org/abs/2603.19461">Hyperagents 论文 ↗</a></p>
+          <p>Self-Taught Optimizer（STOP）让改进器修改自身。翁荔指出，这一方法在 GPT-4 上提高了下游任务的平均表现，在部分较弱模型上却出现退步。<a class="cite" href="https://lilianweng.github.io/posts/2026-07-04-harness/#self-improving-harness">翁荔对改进器和模型能力的讨论 ↗</a></p>
         </div>
       </section>
 
       <section class="chapter reading" id="evidence" aria-labelledby="evidence-title">
-        <h2 id="evidence-title">从一次失败走到下一版，中间要留下什么？</h2>
+        <h2 id="evidence-title">用执行记录诊断，用独立测试验收</h2>
         <div class="prose">
-          <p>翁荔引用的 AHE 实验里，有个 Agent 已经渲染好图并通过自检，却在清理目录时把成品删掉了。评分只告诉你文件丢了，执行记录才能看出是交付前的清理出了问题。新版说明何时把文件视为已验收，也让工具在执行时保护成品。原评分器再验收，同一题从两次失败变成两次通过。</p>
-          <p>这个例子可以直接拿来做工程判断。<strong>可改的部件要有明确位置，诊断能追到原始记录，提案先写下会修好什么和可能带坏什么。</strong> 比如，保护成品之后，临时文件还能照常清理吗？AHE 统计的九轮里，模型平均只预见了约一成实际退步。提出者能说清理由，仍要交给独立测试去查。<a class="cite" href="https://arxiv.org/html/2604.25850v5#A3.SS1.SSS2">AHE 渲染任务 ↗</a></p>
+          <p>Agentic Harness Engineering（AHE）的一个实验里，Agent 渲染好图并通过自检，随后在清理目录时删掉了成品。评分只报告文件丢失，执行记录才指向清理环节。新版明确何时把文件视为已验收，并让工具保护成品。同一评分器下，这道题从两次失败变成两次通过。<a class="cite" href="https://arxiv.org/html/2604.25850v5#A3.SS1.SSS2">AHE 渲染任务 ↗</a></p>
+          <p><strong>明确改在哪里，用原始记录解释改动，并写下预期收益和可能的退步。</strong>比如，保护成品以后，临时文件还能照常清理吗？在 AHE 的跨轮评估中，模型事先只预见了 11.1% 的实际退步，改动仍需独立测试。<a class="cite" href="https://arxiv.org/html/2604.25850v5#S4.SS4.SSS2">AHE 改动预测评估 ↗</a></p>
           <figure class="paper-figure">
             <a class="image-link" href="https://arxiv.org/html/2606.09498v3/case_m25_count_dataset_tokens.png"><img src="weng-self-harness-figure-7.png" alt="Self-Harness 的另一个执行对照。左侧持续探索至超时。右侧算完结果、写入文件并读回核对。" width="1520" height="670" loading="lazy"></a>
             <figcaption>看两列的最后几步，一边缺文件，一边写出后读回核对。出自 Hangfan Zhang 等的 Self-Harness 论文图 7。<a href="https://arxiv.org/html/2606.09498v3#S4.F7">原图出处 ↗</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></figcaption>
           </figure>
-          <p>Self-Harness 的做法是先找反复发生的故障，再提出范围有限的改动，同场比较新旧版本。至少一组成绩要变好，同时另一组要保住原有表现。用同一个 MiniMax M2.5，留出组的通过率从 40.5% 到 61.9%。这批任务的轨迹没交给提案者，但分数参与了筛选。<strong>要判断换个项目是否还管用，留一批完全没用于挑版本的任务，到最后再测。</strong> <a class="cite" href="https://arxiv.org/html/2606.09498v3#S4.T1">Self-Harness 的实验数据 ↗</a></p>
+          <p>Self-Harness 的做法是先找反复发生的故障，再提出范围有限的改动，同场比较新旧版本。至少一组成绩要变好，同时另一组要保住原有表现。在 Terminal-Bench-2.0 的一组实验中，固定 MiniMax M2.5，留出组的通过率从 40.5% 到 61.9%。这批任务的轨迹没交给提案者，但分数参与了筛选。<strong>要判断换个项目是否还管用，留一批完全没用于挑版本的任务，到最后再测。</strong> <a class="cite" href="https://arxiv.org/html/2606.09498v3#S4.T1">Self-Harness 的实验数据 ↗</a></p>
         </div>
       </section>
 
@@ -155,7 +157,8 @@
         <h2 id="weights-title">哪里该改流程，哪里该训练模型？</h2>
         <div class="prose">
           <p>如果模型总漏读关键记录，先检查材料怎样提供、相关技能有没有被调起。若资料、工具和流程都到位，它仍理解不了任务，再考虑换模型或训练。Lin 等做过一个对照，两个能力差异很大的模型都能为同一个执行者写出有效的技能。有的执行模型却在需要时漏读了技能，或只执行了一部分。能写出好规则，和能按规则把事做对，是两种能力。<a class="cite" href="https://arxiv.org/html/2605.30621v2#S4.SS3">对执行者的实验分析 ↗</a></p>
-          <p>SIA 让反馈 Agent 决定下一轮改 Harness 还是微调权重。Continual Harness 在连续游戏中由更强的教师重标表现不佳的片段，供学生模型训练。翁荔对这类证据保留判断，尤其是强外部模型和有限的对照。她的长期判断仍是双向的：<strong>更好的 Harness 能帮助下一代模型的研究，更强的模型也可能减去一部分手写规则。</strong> <a class="cite" href="https://lilianweng.github.io/posts/2026-07-04-harness/#joint-optimization-with-model-weights">原文的联合优化一节 ↗</a></p>
+          <p>Self Improving AI（SIA）让反馈 Agent 决定改 Harness 还是微调权重。翁荔指出，SIA 的提案与反馈模型强于执行模型，且基线偏弱，因此实验还难以厘清收益来自哪里。另一项研究 Continual Harness 用更强的教师重标低分游戏轨迹，再训练学生模型。<span class="cite"><a href="https://arxiv.org/abs/2605.27276">SIA 论文 ↗</a> · <a href="https://lilianweng.github.io/posts/2026-07-04-harness/#joint-optimization-with-model-weights">翁荔的讨论 ↗</a></span></p>
+          <p>长期看，<strong>更好的 Harness 能帮助研发下一代模型，更强的模型也可能内化部分 Harness 能力。</strong>手写规则可以减少，工具和外部上下文的接口仍有作用，任务目标、约束和验收标准也仍需明确。<a class="cite" href="https://lilianweng.github.io/posts/2026-07-04-harness/#harness-layer-vs-core-intelligence">翁荔对 Harness 长期边界的判断 ↗</a></p>
         </div>
       </section>
 
