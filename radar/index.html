@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="radar-revision" content="2f99e52dedb858caceb7">
+<meta name="radar-revision" content="7895cf7253d4a75d3d8e">
 <title>AI Buzz Radar · 日报与专栏</title>
 <style>
 :root{color-scheme:light;--paper:#f7f6f3;--ink:#272a29;--muted:#595e5b;--accent:#355c53;--line:#d8d9d3;--sans:Inter,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif;--reading-leading:1.75;--section-size:clamp(20px,2vw,27px);--section-leading:1.35;--section-weight:700;--meta-size:.8125rem;font:100%/1.55 var(--sans);color:var(--ink);background:var(--paper)}
@@ -114,13 +114,16 @@ footer{border-top:1px solid var(--ink);padding:14px 0 26px;gap:12px}
   <summary><span lang="zh-CN">往期专栏</span><span lang="en">Past features</span></summary>
   <ul>
   <li>
+    <time datetime="2026-12-06"><span class="archive-date-label"><span lang="zh-CN">稿件更新</span><span lang="en">Article updated</span> </span>2026-12-06</time>
+    <a href="zhang-tsinghua-2026-12-02-v1.0.html" hreflang="zh-CN">张祥雨在清华谈 Step 5 Agent 怎样少走弯路？</a>
+  </li><li>
     <time datetime="2026-11-30"><span class="archive-date-label"><span lang="zh-CN">稿件更新</span><span lang="en">Article updated</span> </span>2026-11-30</time>
     <a href="yao-tsinghua-2026-11-18-v1.3.html" hreflang="zh-CN">姚顺雨回到姚班</a>
   </li>
   </ul>
 </details>
 
-<a class="permalink" href="zhang-tsinghua-2026-12-02-v1.0.html" hreflang="zh-CN"><span lang="zh-CN">独立阅读</span><span lang="en">Standalone article</span></a>
+<a class="permalink" href="weng-harness-2026-12-09.html" hreflang="zh-CN"><span lang="zh-CN">独立阅读</span><span lang="en">Standalone article</span></a>
 </div>
 <div class="feature-content">
 <template shadowrootmode="open"><style>.hero h1 {
@@ -175,181 +178,152 @@ footer{border-top:1px solid var(--ink);padding:14px 0 26px;gap:12px}
       --sub: #555d58;
       --green: #355c53;
       --line: #d8d9d3;
-      --wash: #eef1ec;
-      --reading-width: 1080px;
+      --wash: #edefe9;
+      --meta-size: .8125rem;
       font-family: Inter, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", system-ui, sans-serif;
     }
     * { box-sizing: border-box; }
     html { scroll-padding-top: 16px; }
     :host { margin: 0; background: var(--paper); color: var(--ink); font-size: 1rem; line-height: 1.75; }
-    h1, h2, h3, p, figure { margin: 0; }
-    h1, h2 { line-height: 1.26; letter-spacing: -.025em; }
-    h2 { font-size: clamp(1.35rem, 2.4vw, 1.8rem); }
-    a { color: var(--green); text-decoration-thickness: 1px; text-underline-offset: .2em; }
+    h1, h2, p, dl, figure { margin: 0; }
+    h2 { font-size: clamp(1.35rem, 3vw, 1.9rem); line-height: 1.35; letter-spacing: -.025em; text-wrap: pretty; }
+    a { color: var(--green); text-underline-offset: .22em; overflow-wrap: anywhere; }
     a:hover { color: #83482f; }
     :focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
-    summary { cursor: pointer; }
-    .wrap { width: min(var(--reading-width), calc(100% - 76px)); margin-inline: auto; }
-    .skip { position: absolute; top: 0; left: 12px; padding: 4px 10px; background: var(--paper); transform: translateY(-150%); }
+    .wrap { width: min(1060px, calc(100% - 64px)); margin-inline: auto; }
+    .reading { width: min(100%, 752px); margin-inline: auto; }
+    .skip { position: absolute; top: 6px; left: 10px; padding: 3px 9px; background: var(--paper); transform: translateY(-150%); }
     .skip:focus { transform: none; }
-    .mast { border-bottom: 1px solid var(--ink); }
-    .mast .wrap, footer { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-    .mast .wrap { min-height: 54px; }
-    figcaption, footer, .reading-note { color: var(--sub); font-size: .85rem; }
-    .kicker { color: var(--green); font-size: .83rem; font-weight: 700; }
-    .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(245px, 310px); gap: clamp(28px, 6vw, 72px); align-items: start; padding: 36px 0 28px; }
-    .hero p + p, .copy p + p { margin-top: 12px; }
-    .photo { display: block; overflow: hidden; background: var(--wash); border: 1px solid var(--line); }
-    .photo img { display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: contain; }
-    .photo img[hidden] { display: none; }
-    .photo-fallback { display: block; padding: 13px; font-size: .9rem; }
-    .photo-fallback[hidden] { display: none; }
-    figcaption { margin-top: 7px; line-height: 1.6; }
-    .cite { display: inline-block; margin-left: .35em; font-size: .84em; font-weight: 600; }
-    .jump { display: flex; flex-wrap: wrap; gap: 6px 24px; border-block: 1px solid var(--line); border-top-color: var(--ink); padding: 9px 0; font-size: .88rem; }
+    .mast { border-bottom: 1px solid var(--line); }
+    .mast .wrap, footer { display: flex; align-items: center; justify-content: space-between; min-height: 50px; gap: 12px; }
+    .hero { padding: clamp(24px, 4vw, 48px) 0 20px; }
+    .hero h1 { text-wrap: balance; }
+    .cover { margin-top: 22px; }
+    .cover img { display: block; width: 100%; height: auto; background: var(--wash); }
+    figcaption, footer { color: var(--sub); font-size: var(--meta-size); line-height: 1.6; }
+    figcaption { margin-top: 7px; }
+    .opening { margin-top: 20px; }
+    .opening p + p, .prose p + p { margin-top: 12px; }
+    .jump { display: flex; flex-wrap: wrap; gap: 7px 22px; border-block: 1px solid var(--line); padding: 10px 0; font-size: .875rem; }
     .jump a { font-weight: 650; text-decoration: none; }
     .jump a:hover { text-decoration: underline; }
-    .reading-note { padding: 10px 0 0; }
-    .chapter { display: grid; grid-template-columns: minmax(150px, .32fr) minmax(0, 1fr); gap: clamp(24px, 5vw, 60px); padding: 29px 0; border-bottom: 1px solid var(--line); }
-    .chapter h2 { margin-top: 5px; text-wrap: pretty; }
-    .copy { min-width: 0; overflow-wrap: break-word; }
-    .note { margin-top: 14px; padding: 7px 12px; border-left: 2px solid #a18470; color: #5b4b40; }
-    .note p { font-size: .91rem; }
-    table { width: 100%; margin: 13px 0; border-collapse: collapse; font-size: .92rem; font-variant-numeric: tabular-nums; }
-    caption { padding-bottom: 5px; text-align: left; color: var(--sub); font-size: .87rem; }
-    th, td { padding: 7px 8px; border-bottom: 1px solid var(--line); text-align: left; }
-    thead th { background: var(--wash); }
-    tbody th { font-weight: 600; }
-    .exhibit { margin-top: 15px; padding: 12px 16px; background: var(--wash); border-left: 3px solid #789a89; }
-    .exhibit h3 { color: var(--green); font-size: 1.03rem; }
-    .exhibit p { margin-top: 4px; }
-    .context { margin-top: 16px; padding-block: 5px; }
-    .context > summary { color: var(--green); font-weight: 650; }
-    .context p { margin-top: 8px; }
-    .sources { margin: 16px 0 26px; }
-    .sources > summary { padding: 7px 0; border-block: 1px solid var(--line); color: var(--green); }
-    .sources h2 { display: inline; color: var(--ink); font-size: 1.15rem; }
-    .ledger { list-style: none; padding: 0; margin: 0; }
-    .ledger li { padding: 8px 0; border-bottom: 1px solid var(--line); }
-    .ledger h3 { font-size: .97rem; }
-    .ledger p { color: var(--sub); font-size: .88rem; }
-    footer { border-top: 1px solid var(--ink); padding: 12px 0 23px; }
-    @media (max-width: 780px) {
-      .wrap { width: calc(100% - 42px); }
-      .hero { grid-template-columns: minmax(0, 1fr) 205px; gap: 24px; }
-    }
+    .chapter { padding: clamp(24px, 4vw, 43px) 0; border-bottom: 1px solid var(--line); }
+    .chapter h2 { margin-bottom: 13px; }
+    .prose { overflow-wrap: break-word; }
+    .cite { display: block; width: fit-content; margin-top: 5px; font-size: .86rem; font-weight: 650; }
+    .paper-figure { margin: 17px 0; }
+    .rsi-figure { width: min(100%, 710px); margin-inline: auto; }
+    .image-link { display: block; background: #fff; }
+    .paper-figure img { display: block; width: 100%; height: auto; border: 1px solid var(--line); }
+    .source-read { padding: 23px 0 28px; }
+    .source-read p { margin-top: 5px; }
+    footer { border-top: 1px solid var(--line); }
     @media (max-width: 620px) {
       .wrap { width: calc(100% - 32px); }
-      .mast .wrap { min-height: 44px; }
-      .hero, .chapter { display: block; padding-block: 21px; }
-      .hero figure { display: grid; grid-template-columns: minmax(105px, .45fr) minmax(0, .55fr); gap: 12px; align-items: center; margin-top: 15px; }
-      figcaption { margin: 0; font-size: .82rem; }
-      .chapter > header { margin-bottom: 10px; }
-      .jump { gap: 4px 14px; }
-      th, td { padding-inline: 5px; }
+      .mast .wrap, footer { min-height: 44px; }
+      .cover { margin-top: 16px; }
+      .jump { gap: 5px 15px; }
     }
     @media print {
       :host { background: #fff; }
       .wrap { width: 100%; }
-      .skip, .jump, footer a { display: none; }
-      .hero { grid-template-columns: minmax(0, 1fr) 175px; }
-      .chapter { display: block; padding-block: 12px; }
-      .chapter > header { margin-bottom: 9px; }
-      figure, table, .exhibit { break-inside: avoid; }
+      .mast, .skip, .jump, footer { display: none; }
+      .hero, .chapter { padding-block: 12px; }
+      figure { break-inside: avoid; }
     }
   
 :host{display:block;background:transparent;--sans:inherit;--reading-leading:inherit;--section-size:inherit;--section-leading:inherit;--section-weight:inherit;--meta-size:inherit;font-family:var(--sans);line-height:var(--reading-leading)}.wrap{width:100%}
 </style><article class="wrap">
 <article>
 <div class="hero" id="lead">
-<header>
-<p class="kicker">活动时间 <time datetime="2026-12-02">2026 年 12 月 2 日</time> · 清华大学交叉信息研究院</p>
-<h1>张祥雨在清华谈 <span class="model-name">Step 5</span><span class="subtitle">Agent 怎样少走弯路？</span></h1>
-<p class="feature-revision">稿件更新 <time datetime="2026-12-06">2026-12-06</time> · v1.0</p>
-<p class="dek">照片里，投影上写着「阶跃星辰 张祥雨 Q&amp;A」。两个人在台上拿着话筒，台下坐着听众。据甲子光年报道，清华助理教授吕凯风和学生参与了这场交流。头一天，阶跃刚发布 <span class="model-name">Step 5</span>。<a class="cite" href="https://x.com/NFT_Chen/status/2128425712977842672">现场照片原帖 ↗</a> <a class="cite" href="https://m.sohu.com/a/1109993942_100016644">甲子光年报道 ↗</a></p>
-<p>据 Founder Park 整理，张祥雨用做数学题解释怎么准备训练数据。自己先试，卡住时看一点提示，再把题做下去。这个例子和他谈到的 92 层模型，指向同一件事。<strong>当模型能用更少的输出完成任务，哪些进步来自网络结构，哪些来自它练过的过程？</strong><a class="cite" href="https://hub.baai.ac.cn/view/60371#:~:text=张祥雨打过一个比方">Founder Park 的对谈整理 ↗</a></p>
+<header class="reading">
+<h1>AI 怎样改进自己的工作方法？<span class="subtitle">从翁荔的 Harness 讲起</span></h1>
+<p class="feature-revision">稿件更新 <time datetime="2026-12-09">2026-12-09</time> · v0.7</p>
 </header>
-<figure>
-<a aria-label="查看 SuSu 原帖所附的问答现场照片" class="photo" href="https://pbs.twimg.com/media/HYmv5eRbwAEMqCg?format=jpg&amp;name=large">
-<img alt="SuSu 发布的拼图。上方是张祥雨 Q&amp;A 的投影和两位持麦者，下方是现场交流。" data-fallback="photo-fallback" id="event-photo" referrerpolicy="no-referrer" src="https://pbs.twimg.com/media/HYmv5eRbwAEMqCg?format=jpg&amp;name=large"/>
-<span class="photo-fallback" hidden="" id="photo-fallback">打开原图 ↗</span>
-</a>
-<figcaption><strong>问答现场。</strong> SuSu 于 12 月 3 日发布的拼图，摄影者未核实。投影文字可在原图中核对。<a class="cite" href="https://x.com/NFT_Chen/status/2128425712977842672">查看出处 ↗</a></figcaption>
+<div class="reading opening">
+<p class="dek">一个编程 Agent 原先交给编辑器整份文件，让工具覆盖保存。它在自我修改中造出了一个更细的工具，可以按行查看，只替换指定的一段文字。旧文字找不到或出现多次，工具就报错并保留文件。新的编辑器还能用来修改下一版 Agent 自己的代码。</p>
+<p>这是 Darwin Gödel Machine（DGM）实验里保留下来的改动之一。在一组软件修复题上，起始 Agent 与搜索得到的最好版本都以 Claude 3.5 Sonnet 为底层模型，通过率从 <strong>20% 到 50%</strong>。增幅来自一套工具和流程改动，还包括尝试多份补丁再筛选。翁荔借这类实验追问，<strong>如果工作系统也能从失败中改进，下一版能不能用更好的方法继续改自己？</strong> <a class="cite" href="https://arxiv.org/html/2505.22954v3#S4.SS4">DGM 的实验结果 ↗</a></p>
+</div>
+<figure class="cover reading">
+<a class="image-link" href="https://arxiv.org/html/2505.22954v3/conceptual.png"><img alt="DGM 从版本档案选择一个 Agent，由它修改自己的代码。新版接受任务测试，合格后可以进入版本档案，参与之后的修改。" fetchpriority="high" height="384" src="weng-dgm-figure-1.png" width="1382"/></a>
+<figcaption>右上分支改 Agent 自己的代码，右下分支测试新版本。图左的档案保留多个版本。出自 Jenny Zhang 等的 DGM 论文图 1。<a href="https://arxiv.org/html/2505.22954v3#S1.F1">论文与原图 ↗</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></figcaption>
 </figure>
 </div>
-<nav aria-label="阅读导航" class="jump">
-<a data-fragment="depth" href="zhang-tsinghua-2026-12-02-v1.0.html#depth">有效深度</a>
-<a data-fragment="loop" href="zhang-tsinghua-2026-12-02-v1.0.html#loop">循环架构</a>
-<a data-fragment="training" href="zhang-tsinghua-2026-12-02-v1.0.html#training">训练轨迹</a>
-<a data-fragment="vision" href="zhang-tsinghua-2026-12-02-v1.0.html#vision">视觉理解</a>
-<a data-fragment="research" href="zhang-tsinghua-2026-12-02-v1.0.html#research">研究选题</a>
-<a data-fragment="sources" href="zhang-tsinghua-2026-12-02-v1.0.html#sources">来源与核查</a>
+<nav aria-label="阅读导航" class="jump reading">
+<a data-fragment="system" href="weng-harness-2026-12-09.html#system">看懂三个层次</a>
+<a data-fragment="context" href="weng-harness-2026-12-09.html#context">方法改在哪里</a>
+<a data-fragment="recursion" href="weng-harness-2026-12-09.html#recursion">递归怎么发生</a>
+<a data-fragment="evidence" href="weng-harness-2026-12-09.html#evidence">怎么证明有效</a>
+<a data-fragment="weights" href="weng-harness-2026-12-09.html#weights">什么时候动权重</a>
+<a data-fragment="limits" href="weng-harness-2026-12-09.html#limits">带回自己的项目</a>
+<a data-fragment="source" href="weng-harness-2026-12-09.html#source">原文</a>
 </nav>
-<p class="reading-note">以下问题由编辑据公开报道拟定。讲者观点与媒体刊载的引语都附有出处。现场提问和追问原文仍待核实。</p>
-<section aria-labelledby="depth-title" class="chapter" id="depth">
-<header><p class="kicker">模型深度</p><h2 id="depth-title">92 层都用起来了吗？</h2></header>
-<div class="copy">
-<p><strong>92 是设计层数，公开材料还未给出有效深度的测量。</strong> 生成下一个 token 时，模型会依次经过多层计算。把模型逐个生成的中间步骤想成写草稿，张祥雨谈到的设想就是，如果更深的网络能在每次生成前多处理几步，草稿也许能写得更短。据 Founder Park 转述，团队看到相邻层的注意力模式相似，部分相邻的混合专家层也有重复。这提示某些计算可能重叠，具体有多少层对任务有独立贡献仍待测量。<a class="cite" href="https://hub.baai.ac.cn/view/60371#:~:text=窄而深的设计">深度与数据的现场转述 ↗</a></p>
-<p>正式版沿用了 Preview 的基座架构。按阶跃公布的 Terminal-Bench 4.1 结果，任务通过率从 33.8% 升至 44.4%，每项任务输出 token 少了 63%。据 Founder Park 转述，张祥雨认为后训练数据贡献了相当一部分。深度本身贡献了多少，仍缺深窄和浅宽架构的直接对照。据知乎前沿对阶跃 CTO 朱亦博会外文章的整理，团队当时还没有做这组实验。<a class="cite" href="https://hub.baai.ac.cn/view/60371#:~:text=基座架构上">同一基座与数据贡献 ↗</a> <a class="cite" href="https://www.stepfun.com/step-5/#:~:text=On%20Terminal%2DBench%204.1">阶跃公布的评测 ↗</a> <a class="cite" href="https://www.teapaw.org/ZhihuFrontier/status/2127966481128497436#:~:text=An%20open%20question">朱亦博文章的英文整理 ↗</a></p>
-<aside aria-label="编辑追问" class="note"><p><strong>编辑追问。</strong> 在参数量相当、数据与训练条件一致时，把模型做得浅一些、宽一些，通过率和输出量各会怎么变？</p></aside>
+<section aria-labelledby="system-title" class="chapter reading" id="system">
+<h2 id="system-title">从一阶到高阶，究竟在改什么？</h2>
+<div class="prose">
+<p>翁荔把模型周围那套工作系统称为 <strong>Harness</strong>。它决定模型能读什么、用哪些工具、按什么流程工作，以及怎样验收。要看清 Harness Engineering 的价值，可以从一个漏过测试的缺陷说起。</p>
+<p>程序收到空输入就崩溃。Agent 加了一行判断，修好了这次故障。下次遇到类似问题，靠什么提前发现？把空输入加进回归测试，往后每版代码都要过这一关。可测试预算有限，几千种边界情况，优先测哪些？这次要改的，已经是<strong>决定哪些测试值得加入的规则</strong>。</p>
+<figure class="paper-figure rsi-figure" id="rsi-diagram">
+<a class="image-link" href="weng-rsi-orders.png"><img alt="从内向外，一阶修改任务产物 x，二阶修改产生或检验产物的工作系统 H，三阶修改用于改进 H 的机制 U。下方展示递归条件，改进器 U 的新版继续参与设计它的后继版本。" height="1680" loading="lazy" src="weng-rsi-orders.png" width="2460"/></a>
+<figcaption>从内向外读，上一层用来改进工作的方法，成了下一层的优化对象。这里借用「阶」来区分优化对象，没有对性能曲线求导。本文示意图。<a href="weng-rsi-orders.pdf">查看矢量版 ↗</a></figcaption>
+</figure>
+<p>如果每次都由工程师改写筛选规则，系统也能达到图中的第三层。<strong>递归自我改进（RSI）还要看谁在改下一版。</strong>假设改进器学会了从漏检记录中找反例。下一轮，它用这项能力找出自己挑选反例时的盲点，进而修改自己的筛选策略。此时，上轮获得的能力就参与了下一轮自我改进。</p>
+<p>同样的反馈也可能发生在模型研发中。AI 帮助改进训练，再由能力更强的后继模型参与下一轮研发。翁荔认为，近期更容易从模型外部的工作系统入手。<a class="cite" href="https://lilianweng.github.io/posts/2026-07-04-harness/#harness-layer-vs-core-intelligence">翁荔对近期路径的判断 ↗</a></p>
 </div>
 </section>
-<section aria-labelledby="loop-title" class="chapter" id="loop">
-<header><p class="kicker">循环架构</p><h2 id="loop-title">把同一段网络跑两遍，什么时候值得？</h2></header>
-<div class="copy">
-<p>在报道提到的小模型实验里，答案取决于<strong>同一批训练数据被用过多少遍</strong>。Loop Transformer 会让同一段网络对一次输入重复计算。训练数据只重复少量次数时，循环两遍的效果低于直接把参数量加倍。数据重复得更多以后，循环方案的相对表现才开始变好。报道未列出完整的曲线和算力口径，优势何时出现、值不值得付出额外计算，仍难判断。<a class="cite" href="https://hub.baai.ac.cn/view/60371#:~:text=数据重复次数少的时候">小模型实验的媒体整理 ↗</a> <a class="cite" href="https://m.sohu.com/a/1109993942_100016644#:~:text=Loop%E5%9C%A8%E5%B0%8F%E6%A8%A1%E5%9E%8B%E4%B8%8A">甲子光年对读 ↗</a></p>
-<p>张祥雨另一个设想接回了 92 层的问题。既然每轮循环都能留下中间结果，训练时就有机会给各轮分别加监督，让后面的计算在前面的基础上继续。这个办法能否让模型真正用上更多计算深度，仍需要实验。<a class="cite" href="https://hub.baai.ac.cn/view/60371#:~:text=Loop%20每一轮的输出">逐轮监督的设想 ↗</a></p>
+<section aria-labelledby="context-title" class="chapter reading" id="context">
+<h2 id="context-title">先找到问题在哪一层</h2>
+<div class="prose">
+<p>要从失败里学习，先得留下失败发生的过程。翁荔讲了三种基础安排。工具结果要回到工作流程，决定下一步。运行轨迹和产物要保存在文件里，供新会话取用。并行任务要能查进度、取消和汇合，即使主 Agent 中断，跑完的结果也找得回来。</p>
+<p>拿一条过去发现的编辑错误来说。<strong>ACE 改记下来的经验</strong>，从运行记录提炼一条提示，逐条并入手册，免得重写时抹去前面的发现。<strong>MCE 连取用规则也能改</strong>，例如只在要编辑长文件时取出这条经验，同时附上工具的限制。保存的是记忆，送进本轮的是上下文。<a class="cite" href="https://lilianweng.github.io/posts/2026-07-04-harness/#context-engineering">翁荔的上下文方法对照 ↗</a></p>
+<figure class="paper-figure">
+<a class="image-link" href="https://lilianweng.github.io/posts/2026-07-04-harness/ace.png"><img alt="ACE 中，运行任务的记录经过提炼与整理，再以条目更新工作手册。" height="550" loading="lazy" src="weng-ace-figure-4.png" width="1498"/></a>
+<figcaption>从执行记录提炼一条经验，再增补回手册。翁荔文中引用的 ACE 论文图 4，Zhang 等。<a href="https://arxiv.org/html/2510.04618v3#S3.F4">原图出处 ↗</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></figcaption>
+</figure>
+<p id="workflow">如果资料齐全、步骤却总做反了，AFlow 这类工作会搜索流程，比如什么时候复查、失败后该换方案还是重试。Meta-Harness 则搜索负责检索、存储和提供资料的代码，让提案者查过去的代码、分数和执行轨迹。在一组文本分类测试里，固定底层模型，改进版比 ACE 基线更准，附加上下文从 50.8k 降到 11.4k token。<strong>改哪一层，该由失败的证据决定。</strong> <a class="cite" href="https://arxiv.org/html/2603.28052v1#S4.SS1">Meta-Harness 文本分类实验 ↗</a></p>
 </div>
 </section>
-<section aria-labelledby="training-title" class="chapter" id="training">
-<header><p class="kicker">后训练数据</p><h2 id="training-title">模型卡住时，提示该给到哪一步？</h2></header>
-<div class="copy">
-<p><strong>给它一个可以再试的方向，把选做法和验证留给模型。</strong> 据 Founder Park 转述，张祥雨拿读题解和亲手做题作比较。团队想找的是模型差一点能独立完成的题。以一次工具调用失败为例，提示可以让模型先读错误信息，下一步怎么查、怎么验证，由模型自己决定。工具返回、模型选的做法和最后的结果，就是可以留下的训练轨迹。<a class="cite" href="https://hub.baai.ac.cn/view/60371#:~:text=张祥雨打过一个比方">现场的做题比方 ↗</a> <a class="cite" href="https://hub.baai.ac.cn/view/60371#:~:text=提示的分寸最难拿捏">训练题与提示的整理 ↗</a></p>
-<p>这里的工具例子是对做题比方的延伸。要比较提示给多少合适，还得用不同强度的提示分别生成轨迹、训练模型，再撤掉提示，用新题看它学到了什么。Founder Park 还转述了团队在部分长程任务上的观察。有了高质量轨迹，用预测下一个 token 的方式训练也可能奏效，强化学习算法本身带来的收益有限。报道未披露完整的对照条件。<a class="cite" href="https://hub.baai.ac.cn/view/60371#:~:text=在一些长轨迹的">训练轨迹和算法的现场整理 ↗</a></p>
-<p>华尔街见闻在对谈报道中刊载了张祥雨对研究工作重心的估计，「我们的算法研究员，可能 90% 的时间都是在搞数据。」<a class="cite" href="https://www.tokendh.com/news/b84c1cee3d#:~:text=我们的算法研究员">媒体刊载引语 ↗</a></p>
-<aside aria-labelledby="autodata-title" class="exhibit">
-<h3 id="autodata-title">会外实验 · 用一款模型给另一款造数据</h3>
-<p>阶跃披露，Step 5 搭建了训练环境并生成轨迹。团队用这些轨迹微调 Qwen-3.5-35B-A3B-Base，后者在内部 Frontier AutoData Bench 上的平均成绩从 39.2% 升至 43.2%。这组数字展示了生成轨迹在该评测里的作用。提示给到哪一步最合适，还需要单独比较。<a class="cite" href="https://www.stepfun.com/step-5/#:~:text=Frontier%20AutoData%20Bench">阶跃官方实验 ↗</a></p>
-</aside>
+<section aria-labelledby="recursion-title" class="chapter reading" id="recursion">
+<h2 id="recursion-title">能改自己，还得知道下一轮从哪儿出发</h2>
+<div class="prose">
+<p>DGM 先从版本档案里挑一个 Agent，让它读自己的成绩和执行记录，提议并实现一项改动。能编译、仍能完成基本代码编辑的候选可以入档。软件修复题的测评成绩和已有后代的情况，会影响各版本下一轮被选中的概率。这样一来，按行阅读、精确编辑这些能力，既能用于做题，也能用于写下一代 Agent。选版本的规则和基准测试由外层控制，模型权重保持固定。</p>
+<p>一次成绩低，也可能是个有用的分支。论文记录了两次分数先下跌、后代后来超过旧纪录的情况。只围着眼前最高分探索的对照跑到 39.7%，完整搜索找到的最好版本达到 50%。保留分支能给后来组合好做法留机会，前提是有预算把候选跑一遍。这个实验先用 60 道题筛选，再将优胜候选扩评到包含这 60 道在内的 200 道题。分数要放回这个设置里理解。<a class="cite" href="https://arxiv.org/html/2505.22954v3#S4.SS2">DGM 的分阶段评估 ↗</a></p>
+<p>AlphaEvolve 用相似的搜索手段改的是<strong>任务解法</strong>，比如更省乘法的矩阵程序。DGM 改的是<strong>能继续做题、也能修改自身的 Agent</strong>。STOP 把问题再收紧，直接让负责改进代码的程序修改它自己，用多项下游任务来衡量新版的改进能力。翁荔指出，STOP 在 GPT-4 上平均表现变好，在部分较弱模型上却下降。每一轮的质量，都要看谁提改法、谁去执行，以及怎样验收。<a class="cite" href="https://lilianweng.github.io/posts/2026-07-04-harness/#self-improving-harness">翁荔对改进器和模型能力的讨论 ↗</a></p>
 </div>
 </section>
-<section aria-labelledby="vision-title" class="chapter" id="vision">
-<header><p class="kicker">视觉表征</p><h2 id="vision-title">模型学会用代码转动椅子，会更懂图像吗？</h2></header>
-<div class="copy">
-<p>代码先给了模型一个<strong>可以单独修改、再核查结果的对象</strong>。报道举了 Blender 的例子。只改椅子的角度，再渲染一次，模型就能检查画面改动是否符合目标。放到图像重建里，模型可以把自己的渲染结果与原图比较，继续调整代码，把经过验证的过程留下来做训练材料。<a class="cite" href="https://hub.baai.ac.cn/view/60371#:~:text=以%20Blender%20建模为例">Blender 例子的现场转述 ↗</a></p>
-<p>媒体转述阶跃在含有 SVG 的视觉重建训练中观察到图像理解有改善。报道未给出任务、分数和对照，因此还很难判断，这种能力能否迁移到模型没参与重建的新图像上。<a class="cite" href="https://hub.baai.ac.cn/view/60371#:~:text=阶跃的实验也发现">视觉重建实验的报道 ↗</a> <a class="cite" href="https://m.sohu.com/a/1109993942_100016644#:~:text=物理世界的表征">甲子光年对读 ↗</a></p>
+<section aria-labelledby="evidence-title" class="chapter reading" id="evidence">
+<h2 id="evidence-title">从一次失败走到下一版，中间要留下什么？</h2>
+<div class="prose">
+<p>翁荔引用的 AHE 实验里，有个 Agent 已经渲染好图并通过自检，却在清理目录时把成品删掉了。评分只告诉你文件丢了，执行记录才能看出是交付前的清理出了问题。新版说明何时把文件视为已验收，也让工具在执行时保护成品。原评分器再验收，同一题从两次失败变成两次通过。</p>
+<p>这个例子可以直接拿来做工程判断。<strong>可改的部件要有明确位置，诊断能追到原始记录，提案先写下会修好什么和可能带坏什么。</strong> 比如，保护成品之后，临时文件还能照常清理吗？AHE 统计的九轮里，模型平均只预见了约一成实际退步。提出者能说清理由，仍要交给独立测试去查。<a class="cite" href="https://arxiv.org/html/2604.25850v5#A3.SS1.SSS2">AHE 渲染任务 ↗</a></p>
+<figure class="paper-figure">
+<a class="image-link" href="https://arxiv.org/html/2606.09498v3/case_m25_count_dataset_tokens.png"><img alt="Self-Harness 的另一个执行对照。左侧持续探索至超时。右侧算完结果、写入文件并读回核对。" height="670" loading="lazy" src="weng-self-harness-figure-7.png" width="1520"/></a>
+<figcaption>看两列的最后几步，一边缺文件，一边写出后读回核对。出自 Hangfan Zhang 等的 Self-Harness 论文图 7。<a href="https://arxiv.org/html/2606.09498v3#S4.F7">原图出处 ↗</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></figcaption>
+</figure>
+<p>Self-Harness 的做法是先找反复发生的故障，再提出范围有限的改动，同场比较新旧版本。至少一组成绩要变好，同时另一组要保住原有表现。用同一个 MiniMax M2.5，留出组的通过率从 40.5% 到 61.9%。这批任务的轨迹没交给提案者，但分数参与了筛选。<strong>要判断换个项目是否还管用，留一批完全没用于挑版本的任务，到最后再测。</strong> <a class="cite" href="https://arxiv.org/html/2606.09498v3#S4.T1">Self-Harness 的实验数据 ↗</a></p>
 </div>
 </section>
-<section aria-labelledby="research-title" class="chapter" id="research">
-<header><p class="kicker">给学生的研究建议</p><h2 id="research-title">一次小实验做赢了，接下来该看什么？</h2></header>
-<div class="copy">
-<p><strong>把同一个改动放到几个规模上，看优势是扩大、持平，还是消失。</strong> 据 Founder Park 整理，张祥雨举的是注意力设计。有些方案在小模型上略有优势，继续放大，比较曲线的斜率仍然相近。也就是说，两种方案可能一直有分差，性能随规模上升的速度却差不多。<a class="cite" href="https://hub.baai.ac.cn/view/60371#:~:text=在张祥雨看来，模型参数较小时">注意力设计与规模的现场转述 ↗</a></p>
-<p>性能以外，还要看训练能不能稳住。阶跃后来在官方博客披露，Step 5 Pro 的规模试验里，有些模型设计和训练参数在小规模表现不错，放大后却不稳定，团队因而把它们筛掉。华尔街见闻对学生交流的报道也提到，小模型论文里的结论，换到更大尺度要重新判断。落实到下一轮实验，就得先知道自己要改哪一项条件。<a class="cite" href="https://www.stepfun.com/step-5/#:~:text=We%20validated%20these%20predictions%20across%20a%20scaling%20ladder">阶跃对 Pro 训练的会外披露 ↗</a> <a class="cite" href="https://www.tokendh.com/news/b84c1cee3d#:~:text=在当晚与姚班学生的交流中">媒体对学生交流的整理 ↗</a></p>
+<section aria-labelledby="weights-title" class="chapter reading" id="weights">
+<h2 id="weights-title">哪里该改流程，哪里该训练模型？</h2>
+<div class="prose">
+<p>如果模型总漏读关键记录，先检查材料怎样提供、相关技能有没有被调起。若资料、工具和流程都到位，它仍理解不了任务，再考虑换模型或训练。Lin 等做过一个对照，两个能力差异很大的模型都能为同一个执行者写出有效的技能。有的执行模型却在需要时漏读了技能，或只执行了一部分。能写出好规则，和能按规则把事做对，是两种能力。<a class="cite" href="https://arxiv.org/html/2605.30621v2#S4.SS3">对执行者的实验分析 ↗</a></p>
+<p>SIA 让反馈 Agent 决定下一轮改 Harness 还是微调权重。Continual Harness 在连续游戏中由更强的教师重标表现不佳的片段，供学生模型训练。翁荔对这类证据保留判断，尤其是强外部模型和有限的对照。她的长期判断仍是双向的：<strong>更好的 Harness 能帮助下一代模型的研究，更强的模型也可能减去一部分手写规则。</strong> <a class="cite" href="https://lilianweng.github.io/posts/2026-07-04-harness/#joint-optimization-with-model-weights">原文的联合优化一节 ↗</a></p>
 </div>
 </section>
-<details class="context" id="bench">
-<summary>会外评测 · Step 5 正式版少花了多少？</summary>
-<table>
-<caption>Terminal-Bench 4.1 · 阶跃星辰公布的数据</caption>
-<thead><tr><th scope="col">指标</th><th scope="col">Step 5 Preview</th><th scope="col">Step 5</th></tr></thead>
-<tbody>
-<tr><th scope="row">任务通过率</th><td>33.8%</td><td>44.4%</td></tr>
-<tr><th scope="row">每项任务平均 API 费用</th><td>8.69 美元</td><td>5.30 美元</td></tr>
-<tr><th scope="row">每项任务输出 token</th><td>对照基线</td><td>较基线少 63%</td></tr>
-</tbody>
-</table>
-<p>这组数据来自厂商发布，反映这一项评测中的任务通过率、费用和输出量。实际工作中的交付耗时仍需单独测量。<a class="cite" href="https://www.stepfun.com/step-5/#:~:text=On%20Terminal%2DBench%204.1">阶跃技术博客 ↗</a></p>
-</details>
+<section aria-labelledby="limits-title" class="chapter reading" id="limits">
+<h2 id="limits-title">把这个循环带回自己的项目</h2>
+<div class="prose">
+<p>测试能判断补丁有没有修好，却很难量出一次改动半年后的维护成本。在自动科研里，能生成结果的流程也可能悄悄改掉原实验；如果新旧方法都在一道太容易的题上拿满分，实验就回答不了最初的问题。评估给什么加分，系统就会优先学什么。</p>
+<p>可以从一轮小对照开始。保留成功和失败的记录，也让过期经验能被撤回。让 Agent 提一条有证据的改动，写下它预期解决的问题和允许增加的成本。用固定规则检验，同时保留值得继续探索的备选版本。由循环之外控制评分和权限，由人决定什么问题值得优化、重大改动何时可以启用。</p>
+<p>以自动科研为例。加入合成数据后分数提高，既可能是数据质量更好，也可能只是多训练了几步。先让 Agent 在相同训练预算下做对照，看看两种解释能否拆开。把这类判断写进工作流程，就改了下次怎样做实验。如果 Agent 还能从失败的对照中更新选择实验的办法，新版就有机会提出更能区分解释的下一组实验。<strong>每一轮该留下来的，是下一轮可以复用、也能被推翻的判断。</strong> <a class="cite" href="https://lilianweng.github.io/posts/2026-07-04-harness/#future-challenges">翁荔讨论的评估与监督边界 ↗</a></p>
+</div>
+</section>
+<section aria-labelledby="source-title" class="source-read reading" id="source">
+<h2 id="source-title">翁荔原文</h2>
+<p lang="en"><cite>Harness Engineering for Self-Improvement</cite> · Lilian Weng · <time datetime="2026-07-04">2026-07-04</time></p>
+<p><a href="https://lilianweng.github.io/posts/2026-07-04-harness/">https://lilianweng.github.io/posts/2026-07-04-harness/</a></p>
+</section>
 </article>
-<details class="sources" id="sources" open="">
-<summary><h2>来源与核查</h2></summary>
-<ul class="ledger">
-<li><h3>现场照片 · SuSu</h3><p>拼图上半幅可读到投影标题。截至 12 月 6 日，在校方公开目录和可检索的公开视频中，尚未找到能核对提问、追问与答复原话的材料。<a class="cite" href="https://x.com/NFT_Chen/status/2128425712977842672">发布帖 ↗</a> <a class="cite" href="https://pbs.twimg.com/media/HYmv5eRbwAEMqCg?format=jpg&amp;name=large">附图 ↗</a> <a class="cite" href="https://iiis.tsinghua.edu.cn/index/jzyg.htm">叉院讲座预告 ↗</a> <a class="cite" href="https://group.iiis.tsinghua.edu.cn/~stu/seminar/events/">姚班 Seminar 公告 ↗</a></p></li>
-<li><h3>现场报道 · Founder Park、甲子光年、华尔街见闻</h3><p>甲子光年导语称交流发生在 12 月 1 日发布的次日，正文另有「11 月 2 日晚」的记载。本文采用 Founder Park 和华尔街见闻明载的 12 月 2 日。文中关于研究员花在数据上的时间，按华尔街见闻刊载的引语引用，暂无现场录音可复核。<a class="cite" href="https://hub.baai.ac.cn/view/60371">Founder Park 转载 ↗</a> <a class="cite" href="https://m.sohu.com/a/1109993942_100016644">甲子光年发布稿 ↗</a> <a class="cite" href="https://www.tokendh.com/news/b84c1cee3d">华尔街见闻转载 ↗</a></p></li>
-<li><h3>会外发言 · 朱亦博</h3><p>深窄与浅宽模型的对照实验进展来自朱亦博的知乎分享，按知乎前沿的英文整理引用。小盖的社交帖同时概述了清华分享与朱亦博的文章。<a class="cite" href="https://x.com/ZhihuFrontier/status/2127966481128497436">知乎前沿原帖 ↗</a> <a class="cite" href="https://x.com/xiaogaifun/status/2128474066680242585">小盖原帖 ↗</a></p></li>
-<li><h3>官方技术材料 · 阶跃星辰</h3><p>用于核对 Terminal-Bench 4.1、生成轨迹的训练实验和 Step 5 Pro 的训练稳定性试验，内容来自阶跃自身披露。<a class="cite" href="https://www.stepfun.com/step-5/">技术博客 ↗</a></p></li>
-</ul>
-</details>
 </article></template></div>
 
 </section></main>
