@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="radar-revision" content="273266afa5dc07c435ed">
+<meta name="radar-revision" content="a22b09f784e8676b69de">
 <title>AI Buzz Radar · 日报、专栏与技术综述</title>
 <style>
 :root{color-scheme:light;--paper:#fff;--ink:#172a40;--muted:#53667c;--accent:#194f8c;--teal:#096f65;--line:#d8e1eb;--sans:Inter,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif;--reading-leading:1.75;--section-size:clamp(20px,2vw,27px);--section-leading:1.35;--section-weight:700;--meta-size:.8125rem;font:100%/1.55 var(--sans);color:var(--ink);background:var(--paper)}
@@ -72,13 +72,13 @@ h3{font-size:var(--section-size);line-height:var(--section-leading);font-weight:
 .check-status p{margin-top:4px}.check-status ul{margin:4px 0 0;padding-inline-start:20px}
 .feature-tools{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:2px 14px;color:var(--muted);font-size:var(--meta-size)}
 .feature-tools .permalink{margin-inline-start:auto;padding-block:4px}
-.feature-archive summary{width:fit-content;padding-block:4px;color:var(--accent);font-weight:650}
-.feature-archive ul{list-style:none;margin:7px 0 12px;padding:0;border-block:1px solid var(--line)}
-.feature-archive li{display:flex;align-items:baseline;gap:0 16px;padding:9px 0}
-.feature-archive li+li{border-top:1px solid var(--line)}
-.feature-archive time{font-variant-numeric:tabular-nums;white-space:nowrap}
+:is(.feature-archive,.tech-archive) summary{width:fit-content;padding-block:4px;color:var(--accent);font-weight:650}
+:is(.feature-archive,.tech-archive) ul{list-style:none;margin:7px 0 12px;padding:0;border-block:1px solid var(--line)}
+:is(.feature-archive,.tech-archive) li{display:flex;align-items:baseline;gap:0 16px;padding:9px 0}
+:is(.feature-archive,.tech-archive) li+li{border-top:1px solid var(--line)}
+:is(.feature-archive,.tech-archive) time{font-variant-numeric:tabular-nums;white-space:nowrap}
 .archive-date-label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.feature-archive li a{font-weight:650;overflow-wrap:anywhere}
+:is(.feature-archive,.tech-archive) li a{font-weight:650;overflow-wrap:anywhere}
 body[data-panel=tech] > .wrap {
   display:flex;
   flex-direction:column;
@@ -91,7 +91,7 @@ body[data-panel=tech] .panels { flex:1;min-height:0;margin:0 }
 body[data-panel=tech] > .wrap > footer,
 body[data-panel=tech] .back-top { display:none }
 #tech:not([hidden]) { display:grid;grid-template-rows:auto minmax(0,1fr);height:100% }
-.tech-tools { width:var(--page-width);margin-inline:auto;padding:6px 0;text-align:right;font-size:var(--meta-size) }
+.tech-tools { width:var(--page-width);margin-inline:auto;padding:4px 0 }
 .tech-frame { display:block;width:100%;height:100%;border:0 }
 @media(max-width:780px){
   .tabs{gap:clamp(14px,5vw,28px)}
@@ -353,10 +353,21 @@ footer{border-top:1px solid var(--line);padding:14px 0 26px;gap:12px}
 
 </section>
 <section id="tech" aria-labelledby="tab-tech" hidden>
-  <div class="tech-tools">
-    <a href="prefill-decode.html" hreflang="zh-CN"><span lang="zh-CN">独立打开 ↗</span><span lang="en">Open full page ↗</span></a>
+  <div class="feature-tools tech-tools">
+    
+    <details class="tech-archive">
+      <summary><span lang="zh-CN">往期技术综述</span><span lang="en">Past tech guides</span></summary>
+      <ul>
+      <li>
+        <time datetime="2026-12-13"><span class="archive-date-label"><span lang="zh-CN">稿件更新</span><span lang="en">Article updated</span> </span>2026-12-13</time>
+        <a href="prefill-decode.html" hreflang="zh-CN">LLM 推理中的 Prefill 与 Decode</a>
+      </li>
+      </ul>
+    </details>
+    
+    <a class="permalink" href="transformer-inference.html" hreflang="zh-CN"><span lang="zh-CN">独立阅读</span><span lang="en">Standalone article</span></a>
   </div>
-  <iframe class="tech-frame" data-src="prefill-decode.html" title="LLM 推理中的 Prefill 与 Decode"></iframe>
+  <iframe class="tech-frame" data-src="transformer-inference.html" title="详解 Transformer 推理 《How To Scale Your Model》第 7 章"></iframe>
 </section>
 </main>
 <footer><span><span lang="zh-CN">编辑</span><span lang="en">Editor</span> · shishishu &amp; GPT</span></footer></div>
