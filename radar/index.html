@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="radar-revision" content="92823a63e834a6d59ccd">
+<meta name="radar-revision" content="65f3017897183538f475">
 <title>AI Buzz Radar · 日报、专栏与技术综述</title>
 <link rel="icon" type="image/png" sizes="32x32" href="radar-icon-32.png">
 <link rel="icon" type="image/svg+xml" sizes="any" href="radar-icon.svg">
@@ -123,7 +123,7 @@ footer{border-top:1px solid var(--line);padding:14px 0 26px;gap:12px}
   <a id="tab-column" href="#column" aria-controls="column"><span lang="zh-CN">专栏</span><span lang="en">Features</span></a>
   <a id="tab-tech" href="#tech" aria-controls="tech"><span lang="zh-CN">技术综述</span><span lang="en">Tech Guides</span></a>
 </nav></header>
-<main class="panels"><section id="daily" aria-labelledby="tab-daily"><div class="section-head"><small><span lang="zh-CN">最近检查</span><span lang="en">Last checked</span> <time datetime="2026-12-19">2026-12-19</time></small><small><span lang="zh-CN">内容更新</span><span lang="en">Picks updated</span> <time datetime="2026-12-19">2026-12-19</time></small>
+<main class="panels"><section id="daily" aria-labelledby="tab-daily"><div class="section-head"><small><span lang="zh-CN">最近检查</span><span lang="en">Last checked</span> <time datetime="2026-12-20">2026-12-20</time></small><small><span lang="zh-CN">内容更新</span><span lang="en">Picks updated</span> <time datetime="2026-12-19">2026-12-19</time></small>
 </div>
 <details class="reading-card"><summary><span class="metadata"><b class="publisher">OpenAI</b><time datetime="2026-11-18">2026-11-18</time><span>·</span><span lang="zh-CN">Agent 工具的执行权限</span><span lang="en">Agent tool permissions</span><span class="pick-status"><span lang="zh-CN">连续入选</span><span lang="en">Still featured</span></span></span>
 <h3>Inside the Codex sandbox</h3><h4><span lang="zh-CN">内容摘要</span><span lang="en">Summary</span></h4><p class="copy"><span lang="zh-CN">Codex 把一份权限配置转成 macOS、Linux 或 Windows 的原生限制，让 Agent 使用本机工具链。<strong>命令启动的所有后代进程都继承这些限制</strong>。默认配置允许读取仓库外的 SDK、修改工作区文件，但 .git 等目录只读，网络关闭。需要按域名联网时，操作系统阻止外部直连，代理先检查域名再解析地址。本地工具服务也可用这套沙箱启动。</span><span lang="en">Codex translates one permission profile into native macOS, Linux or Windows restrictions so agents can use the host toolchain. <strong>Every descendant of a command inherits its restrictions</strong>. The default workspace profile allows reads outside the repository and writes inside it, keeps directories such as .git read-only and disables networking. For domain-limited access, the OS blocks direct external connections and a proxy checks each hostname before resolving it. Developers can launch local tool servers under the same sandbox.</span></p><span class="hint"><span class="closed"><span lang="zh-CN">展开思考</span><span lang="en">Read takeaway</span></span><span class="opened"><span lang="zh-CN">收起</span><span lang="en">Show less</span></span></span></summary>
